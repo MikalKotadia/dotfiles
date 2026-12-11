@@ -117,10 +117,6 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-# java version manager
-export PATH="$HOME/.jenv/bin:$PATH"
-  eval "$(jenv init -)"
-
 # Enable vi mode
 bindkey -v
 
@@ -132,17 +128,7 @@ eval $(thefuck --alias)
 # make k9s use neovim
 export K9S_EDITOR="nvim"
 
-export PYENV_ROOT="$HOME/.pyenv"
-[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
-
-alias getedm="spotdl 'https://open.spotify.com/playlist/73wKpsB2MJ2pvClK61XPNM?si=36ad7bedf8a04656' --bitrate 128k"
-
 set -a; source ~/.env; set +a
-
-source <(bws secret get $GEMINI_API_TOKEN_ID --output env | sed 's/^/export /')
-
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
 
 alias oc="opencode"
 
