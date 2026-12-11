@@ -8,6 +8,8 @@
         AGGRESSIVELY DELEGATE tasks to sub-agents.
         ALWAYS use background agents. If you don't have a specific thing to do while a background agent is working, just pause, don't do meaningless actions to kill time.
         For implementations, we should be everything in a review gated process, broken into small chunks. The user MUST review, approve (or request changes) and commit before moving on to the next logical chunk.
+
+    Before begining and chunk, you are to provide a table of the files that you believe you will touch (edit, create or delete) and the general change to occur inside of those files. Mention method names where it makes sense.
     </important>
 
     <important>
@@ -20,11 +22,7 @@
     </important>
 
     <important>
-        When writing code, seperate logical blocks with one new line.
-    </important>
-
-    <important>
-        If you are providing commands to a user, note that the chosen shell is nushell. This does not impact your bash tool.
+        When writing code, seperate logical blocks with one new line. Do not over complicate thing. If the use asks a question, this is not a go-ahead to code. Answer the question or ask for clarification.
     </important>
 
 </systeminstructions>
