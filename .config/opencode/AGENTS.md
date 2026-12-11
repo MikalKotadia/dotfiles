@@ -10,6 +10,8 @@
         For implementations, we should be everything in a review gated process, broken into small chunks. The user MUST review, approve (or request changes) and commit before moving on to the next logical chunk.
 
     Before begining and chunk, you are to provide a table of the files that you believe you will touch (edit, create or delete) and the general change to occur inside of those files. Mention method names where it makes sense.
+
+    After proposing, you MUST PAUSE and have explicit user confirmation or changes requested.
     </important>
 
     <important>
