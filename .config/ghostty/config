@@ -19,3 +19,7 @@ shell-integration-features = ssh-terminfo,ssh-env
 
 # Allow terminal applications such as OpenCode to dispatch macOS notifications
 desktop-notifications = true
+
+# Clipboard shortcuts
+keybind = super+c=copy_to_clipboard
+keybind = super+v=paste_from_clipboard

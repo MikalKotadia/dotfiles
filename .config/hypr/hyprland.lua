@@ -5,13 +5,34 @@ hl.monitor({
     scale = "auto",
 })
 
+hl.config({
+    input = {
+        natural_scroll = true,
+        touchpad = { natural_scroll = true },
+    },
+})
+
 hl.on("hyprland.start", function()
     hl.exec_cmd("noctalia")
 end)
 
-hl.bind("SUPER + Q", hl.dsp.exec_cmd("ghostty"))
-hl.bind("SUPER + C", hl.dsp.window.close())
-hl.bind("SUPER + M", hl.dsp.exit())
+hl.bind("SUPER + Return", hl.dsp.exec_cmd("ghostty"))
+hl.bind("SUPER + W", hl.dsp.window.close())
+hl.bind("SUPER + Space", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
+hl.bind("SUPER + SHIFT + Q", hl.dsp.exit())
+
+hl.bind("SUPER + SHIFT + H", hl.dsp.focus({ direction = "left" }))
+hl.bind("SUPER + SHIFT + J", hl.dsp.focus({ direction = "down" }))
+hl.bind("SUPER + SHIFT + K", hl.dsp.focus({ direction = "up" }))
+hl.bind("SUPER + SHIFT + L", hl.dsp.focus({ direction = "right" }))
+
+hl.bind("SUPER + SHIFT + Return", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+hl.bind("SUPER + ALT + F", hl.dsp.window.float({ action = "toggle" }))
+hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+hl.bind("ALT + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher hold"))
+hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher hold reverse"))
 
 for workspace = 1, 10 do
     local key = workspace % 10 -- Workspace 10 is on key 0.
