@@ -19,6 +19,7 @@ end)
 hl.bind("SUPER + Return", hl.dsp.exec_cmd("ghostty"))
 hl.bind("SUPER + W", hl.dsp.window.close())
 hl.bind("SUPER + Space", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
+hl.bind("SUPER + CTRL + Q", hl.dsp.exec_cmd("noctalia msg session lock"))
 hl.bind("SUPER + SHIFT + Q", hl.dsp.exit())
 
 hl.bind("SUPER + SHIFT + H", hl.dsp.focus({ direction = "left" }))
