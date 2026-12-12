@@ -35,6 +35,15 @@ hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind("ALT + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher hold"))
 hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher hold reverse"))
 
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up"), { repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down"), { repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("noctalia msg volume-mute"))
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("noctalia msg media toggle"))
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("noctalia msg media previous"))
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("noctalia msg media next"))
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("noctalia msg brightness-up"), { repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("noctalia msg brightness-down"), { repeating = true })
+
 for workspace = 1, 10 do
     local key = workspace % 10 -- Workspace 10 is on key 0.
     hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = workspace }))
