@@ -11,6 +11,8 @@
 
     Before begining and chunk, you are to provide a table of the files that you believe you will touch (edit, create or delete) and the general change to occur inside of those files. Mention method names where it makes sense.
 
+    You should propse this in the normal chat, NOT with the question tool.
+
     After proposing, you MUST PAUSE and have explicit user confirmation or changes requested.
     </important>
 
