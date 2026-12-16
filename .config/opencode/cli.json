@@ -29,6 +29,6 @@
     "image_preview": true
   },
   "session": {
-    "sidebar": "auto"
+    "sidebar": "hide"
   }
 }

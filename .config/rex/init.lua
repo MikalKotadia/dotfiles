@@ -56,14 +56,46 @@ rex.bind("ctrl+b>ctrl+h", "client.tab.previous")
 rex.bind("repeat/ctrl+h", "client.tab.previous")
 rex.bind("ctrl+b>ctrl+l", "client.tab.next")
 rex.bind("repeat/ctrl+l", "client.tab.next")
+
+rex.action{
+  name = "goto_session_tab",
+  title = "Go to Tab in Current Session",
+  args = { index = "integer" },
+  run = function(ctx, args)
+    if not ctx.session_id or not ctx.client_id then return end
+
+    local view = assert(rex.session.view{ session_id = ctx.session_id })
+    local tab = view.windows and view.windows[args.index]
+    if not tab or not tab.window_id then return end
+
+    rex.client.queue("session.select", { session_id = ctx.session_id, window_id = tab.window_id })
+  end,
+}
+
+rex.action{
+  name = "goto_numbered_session",
+  title = "Go to Numbered Session",
+  args = { index = "integer" },
+  run = function(ctx, args)
+    if not ctx.client_id then return end
+
+    local view = assert(rex.call("session.list", {}))
+    local session = view.sessions and view.sessions[args.index]
+    if not session or not session.session_id then return end
+
+    rex.client.queue("session.select", { session_id = session.session_id })
+  end,
+}
+
 for index = 1, 9 do
-  rex.bind("ctrl+b>" .. index, "client.tab.goto", { index = index })
+  rex.bind("ctrl+b>" .. index, "goto_session_tab", { index = index })
+  rex.bind("cmd+[Digit" .. index .. "]", "goto_session_tab", { index = index })
+  rex.bind("ctrl+b>s>" .. index, "goto_numbered_session", { index = index })
 end
 
 rex.bind("ctrl+b>ctrl+c", "session.new")
 rex.bind("ctrl+b>r", "client.config.reload")
 rex.bind("ctrl+b>f", "client.mode.enter", { name = "lazygit", once = true })
-rex.bind("ctrl+b>s", "session.switch")
 rex.bind("ctrl+b>,", "client.settings")
 
 rex.bind("cmd+c", "pane.copy")
