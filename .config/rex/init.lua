@@ -87,10 +87,13 @@ rex.action{
   end,
 }
 
+for digit = 0, 9 do
+  rex.bind("ctrl+b>" .. digit, "goto_session_tab", { index = digit + 1 })
+  rex.bind("ctrl+b>s>" .. digit, "goto_numbered_session", { index = digit + 1 })
+end
+
 for index = 1, 9 do
-  rex.bind("ctrl+b>" .. index, "goto_session_tab", { index = index })
   rex.bind("cmd+[Digit" .. index .. "]", "goto_session_tab", { index = index })
-  rex.bind("ctrl+b>s>" .. index, "goto_numbered_session", { index = index })
 end
 
 rex.bind("ctrl+b>ctrl+c", "session.new")
