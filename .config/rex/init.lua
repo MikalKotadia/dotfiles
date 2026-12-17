@@ -52,6 +52,7 @@ rex.bind("ctrl+b>shift+\\", "pane.split", { direction = "right" })
 rex.bind("ctrl+b>-", "pane.split", { direction = "down" })
 
 rex.bind("ctrl+b>c", "client.tab.new")
+rex.bind("ctrl+b>x", "client.close")
 rex.bind("ctrl+b>ctrl+h", "client.tab.previous")
 rex.bind("repeat/ctrl+h", "client.tab.previous")
 rex.bind("ctrl+b>ctrl+l", "client.tab.next")
